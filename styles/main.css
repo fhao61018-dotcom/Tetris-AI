@@ -1,0 +1,270 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", sans-serif;
+  background: #090d18;
+  color: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 36rem),
+    #090d18;
+}
+
+.game-shell {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) 260px;
+  gap: 24px;
+  width: min(680px, calc(100vw - 32px));
+  padding: 24px;
+}
+
+.game-column,
+.side-panel {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+.game-column {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 2;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #111827;
+}
+
+.side-panel {
+  padding: 20px;
+}
+
+header h1,
+header p {
+  margin: 0;
+}
+
+.eyebrow {
+  color: #60a5fa;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-top: 4px;
+  font-size: 1.55rem;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.mode-switch,
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+button.active {
+  border-color: #60a5fa;
+  background: #1d4ed8;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.mode-indicator {
+  margin: 8px 0 0;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.mode-indicator strong {
+  color: #93c5fd;
+}
+
+.ai-controls {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  background: #111827;
+}
+
+.ai-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ai-actions button {
+  min-height: 36px;
+  font-size: 0.78rem;
+}
+
+.speed-control {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #cbd5e1;
+  font-size: 0.76rem;
+}
+
+#ai-speed {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: #3b82f6;
+}
+
+.ai-status,
+.ai-decision {
+  margin: 8px 0 0;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ai-decision {
+  color: #bfdbfe;
+}
+
+.stats div {
+  display: grid;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #111827;
+  text-align: center;
+}
+
+.stats span {
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.stats strong {
+  font-size: 1.1rem;
+}
+
+.next-panel {
+  display: grid;
+  justify-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #111827;
+}
+
+#next-canvas {
+  width: 160px;
+  height: 120px;
+}
+
+.controls {
+  margin-top: 16px;
+}
+
+.controls dl {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.controls dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.controls dt {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.controls dd {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.seed-control {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.seed-control input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #111827;
+  color: #f8fafc;
+  padding: 8px 10px;
+}
+
+.status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  body {
+    align-items: start;
+  }
+
+  .game-shell {
+    grid-template-columns: minmax(280px, 340px);
+    justify-content: center;
+  }
+
+  .side-panel {
+    width: 100%;
+  }
+}

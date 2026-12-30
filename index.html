@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Tetris AI</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles/main.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-column">
+        <canvas id="game-canvas" width="300" height="600" aria-label="俄羅斯方塊遊戲棋盤"></canvas>
+      </section>
+
+      <aside class="side-panel">
+        <header>
+          <p class="eyebrow">Tetris AI</p>
+          <h1>俄羅斯方塊</h1>
+        </header>
+
+        <div class="mode-switch" role="group" aria-label="遊戲模式">
+          <button id="human-mode" class="active" type="button" aria-pressed="true">HUMAN</button>
+          <button id="ai-mode" type="button" aria-pressed="false">AI</button>
+        </div>
+        <p class="mode-indicator">目前模式：<strong id="mode-value">HUMAN</strong></p>
+
+        <section class="ai-controls" aria-label="AI 控制">
+          <div class="ai-actions">
+            <button id="start-ai-button" type="button">啟動 AI</button>
+            <button id="stop-ai-button" type="button" disabled>停止 AI</button>
+          </div>
+          <label class="speed-control" for="ai-speed">
+            AI 操作速度 <span id="ai-speed-value">5/10</span>
+          </label>
+          <input id="ai-speed" type="range" min="1" max="10" value="5">
+          <p id="ai-status" class="ai-status" aria-live="polite">AI 尚未啟動</p>
+          <p id="ai-decision" class="ai-decision" aria-live="polite">尚無決策</p>
+        </section>
+
+        <section class="stats" aria-label="遊戲統計">
+          <div><span>分數</span><strong id="score">0</strong></div>
+          <div><span>等級</span><strong id="level">1</strong></div>
+          <div><span>消除行數</span><strong id="lines">0</strong></div>
+        </section>
+
+        <section class="next-panel">
+          <h2>下一方塊</h2>
+          <canvas id="next-canvas" width="160" height="120" aria-label="下一方塊預覽"></canvas>
+        </section>
+
+        <section class="controls">
+          <h2>操作</h2>
+          <dl>
+            <div><dt>← / →</dt><dd>左右移動</dd></div>
+            <div><dt>↑ / X</dt><dd>順時針旋轉</dd></div>
+            <div><dt>Z</dt><dd>逆時針旋轉</dd></div>
+            <div><dt>↓</dt><dd>加速下降</dd></div>
+            <div><dt>Space</dt><dd>直接落下</dd></div>
+            <div><dt>P</dt><dd>暫停／繼續</dd></div>
+          </dl>
+        </section>
+
+        <div class="actions">
+          <button id="pause-button" type="button">暫停</button>
+          <button id="restart-button" type="button">重新開始</button>
+        </div>
+
+        <label class="seed-control">
+          Random Seed
+          <input id="seed-input" type="text" value="tetris-ai">
+        </label>
+        <p id="status" class="status" aria-live="polite">準備開始</p>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
